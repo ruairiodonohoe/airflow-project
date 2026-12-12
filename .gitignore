@@ -1,1 +1,71 @@
-*.env
+# ---------------------------------------------------------------
+# Secrets and local environment
+# ---------------------------------------------------------------
+# .env holds AIRFLOW_UID, FERNET_KEY and local connections - never commit
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environment
+.venv/
+venv/
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------
+# Airflow (Docker Compose local dev)
+# ---------------------------------------------------------------
+# Task logs written by the containers - keep the folder, ignore contents
+logs/*
+!logs/.gitkeep
+
+# Generated Airflow config. Settings are managed via environment
+# variables in docker-compose.yaml / .env instead. Remove this line
+# if you decide to commit a hand-written airflow.cfg (no secrets in it).
+config/airflow.cfg
+!config/.gitkeep
+
+# Files created if Airflow is ever run directly in the venv
+airflow.db
+airflow-webserver*.pid
+standalone_admin_password.txt
+simple_auth_manager_passwords.json.generated
+
+# Leftovers from the Astro CLI scaffold (no longer used)
+.astro/
+airflow_settings.yaml
+
+# ---------------------------------------------------------------
+# Helm / Kubernetes
+# ---------------------------------------------------------------
+# Downloaded chart packages (helm pull / helm dependency update)
+helm/charts/
+*.tgz
+# Local kubeconfig copies
+kubeconfig*
+
+# ---------------------------------------------------------------
+# Editors and OS
+# ---------------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
