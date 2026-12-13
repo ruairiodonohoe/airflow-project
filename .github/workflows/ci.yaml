@@ -35,7 +35,8 @@ jobs:
       - name: Install Airflow and requirements
         run: |
           pip install "apache-airflow==${AIRFLOW_VERSION}" -r requirements.txt \
-          -- constraint "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
+          -- constraint \
+          "https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-${PYTHON_VERSION}.txt"
 
       - name: DAG loader test
         run: |
