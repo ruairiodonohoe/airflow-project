@@ -4,8 +4,10 @@ dags:
   gitSync:
     enabled: true
     repo: https://github.com/ruairiodonohoe/airflow-project.git
-    branch: main
     subPath: "dags"
+    recommendedProbeSetting: true
 
 apiSecretKeySecretName: my-api-secret
 jwtSecretName: my-jwt-secret
+
+enableServiceLinks: false
